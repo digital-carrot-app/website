@@ -59,3 +59,16 @@ repository_settings:
 Your plugin should now be installable.
 
 {{% /steps %}}
+
+## Test your plugin
+
+Plugins and function definitions are tested with `dc-dev`. Tests live under `tests/` and run against
+the real app with replayed HTTP, so they work offline in CI:
+
+```bash
+dc-dev validate
+dc-dev test
+```
+
+See [Testing plugins and functions](/docs/developers/testing/) for the test API, cassettes and the
+credential file.

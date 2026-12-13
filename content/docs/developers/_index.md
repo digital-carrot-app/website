@@ -158,3 +158,17 @@ that are returned by our data source functions. The data from our example plugin
 would look like this:
 
 ![schema data source example](/images/docs/developer/data_source_example.png)
+
+## Testing your plugin
+
+Every plugin repository can ship tests under `tests/`. `dc-dev` runs them against the real app: you
+can mock data sources, replay HTTP from cassettes, and assert on goals, rules, passes, widgets and
+enforcement requests.
+
+```bash
+dc-dev validate
+dc-dev test
+```
+
+Start with [Testing plugins and functions](testing/), or jump straight to
+[function tests](testing/function_tests/) and [plugin tests](testing/plugin_tests/).
