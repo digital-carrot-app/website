@@ -40,6 +40,8 @@ schemas:
 ## Example
 
 ```javascript
-my_storage_client.save({hello: "world"});
-console.log(my_storage_client.get().hello);
+function my_plugin_function(input) {
+  input.imports.my_storage_client.save({hello: "world"});
+  console.log(input.imports.my_storage_client.get().hello);
+}
 ```

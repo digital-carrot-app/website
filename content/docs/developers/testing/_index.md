@@ -16,6 +16,7 @@ Everything a test needs lives under the repository's top-level `tests/` director
 one directory means a sparse clone can leave them out, and the plugin loader never reads them.
 
 ```
+jsconfig.json                     # editor project: includes every .js and .d.ts
 tests/
   dc-dev.d.ts                     # TypeScript declarations for the test API
   functions/oura.steps.test.js
@@ -31,7 +32,9 @@ tests/
 - A test's ID is `<path relative to tests/>::<test name>`, for example
   `plugins/todoist/tasks.test.js::counts_finished_and_pending_tasks`. `--run` matches it with a
   regular expression.
-- `dc-dev init-repo` writes `tests/README.md` and `tests/dc-dev.d.ts`.
+- `dc-dev init-repo` writes `plugin-index.json`, `jsconfig.json`, `tests/README.md` and
+  `tests/dc-dev.d.ts`. The `jsconfig.json` puts every `.js` and `.d.ts` in one editor project, so
+  editors show the test API and every plugin's generated hints without extra annotations.
 
 ## Running
 

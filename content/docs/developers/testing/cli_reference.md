@@ -15,12 +15,34 @@ Run the CLI with `go run ../digital-carrot/cmd/dc-dev` from a plugin repository,
 
 ## `init-repo`
 
-Creates `plugin-index.json` and a `tests/` directory with a README and `tests/dc-dev.d.ts`.
+Creates `plugin-index.json`, `jsconfig.json` (the editor project that includes every `.js` and
+`.d.ts`), and a `tests/` directory with a README and `tests/dc-dev.d.ts`.
 
 ## `init-plugin <id>`
 
-Scaffolds `<id>/manifest.yaml`, `<id>/plugin.js`, `<id>/README.md`, registers the plugin in
-`plugin-index.json`, and writes `tests/plugins/<id>/<id>.test.js`.
+Scaffolds `<id>/manifest.yaml`, `<id>/plugin.js`, `<id>/hints.d.ts`, `<id>/README.md`, registers the
+plugin in `plugin-index.json`, and writes `tests/plugins/<id>/<id>.test.js`. The generated
+`plugin.js` uses the input object contract and the JSDoc annotations from `hints.d.ts`.
+
+## `generate-hints`
+
+Writes a `hints.d.ts` with TypeScript types for each plugin's functions. It reads the plugin's
+`manifest.yaml` and compiles its JSON schemas.
+
+| Argument / flag | Meaning |
+|-----------------|---------|
+| `PLUGIN_ID...` | Only update these plugins. Defaults to every plugin in `plugin-index.json`. An ID without an index entry still works when `<id>/manifest.yaml` exists, e.g. the `example` template. |
+| `--check` | Write nothing. Exit `1` if a `hints.d.ts` is missing or out of date. |
+
+Exit codes:
+
+| Code | Meaning |
+|------|---------|
+| `0` | Hints written, or every checked-in file is up to date. |
+| `1` | A file is out of date (`--check`), or a manifest could not be read or rendered. |
+| `2` | Unknown plugin ID, or the repository could not be loaded. |
+
+See [Type hints](../write_a_plugin/type_hints/).
 
 ## `validate`
 

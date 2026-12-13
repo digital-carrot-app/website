@@ -17,10 +17,13 @@ imports:
       baseUrl: https://example.com
 ```
 
-Usage in javascript:
+The key (`my_http_client`) is the name the capability gets under `input.imports`. Every function
+the app calls receives one `input` object; capabilities are not globals:
 
 ```javascript
-var out = my_http_client.get("/")
+function my_plugin_function(input) {
+  var out = input.imports.my_http_client.get("/")
+}
 ```
 
 ## Available Capbilities

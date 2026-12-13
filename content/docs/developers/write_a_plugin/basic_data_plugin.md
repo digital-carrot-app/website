@@ -61,13 +61,17 @@ This defines a function called `bitcoin_price` with an output defined by the `bt
 Now let's create our `plugin.js` file with our JavaScript:
 
 ```javascript
-function bitcoin_price(plugin_cfg, params) {
-  let current = gemini_api.get("/v1/pubticker/BTCUSD");
+function bitcoin_price(input) {
+  let current = input.imports.gemini_api.get("/v1/pubticker/BTCUSD");
   return { usd: Number(current.body.json.ask) };
 }
 ```
 
-This function is about as simple as it gets. We have no plugin configuration and no params, so we can ignore `plugin_cfg` and `params`. The plugin fetches the current bitcoin price from `/v1/pubticker/BTCUSD` and returns a JSON object with the `usd` property, as we defined in our `btc_price` schema.
+This function is about as simple as it gets. We have no plugin configuration and no params, so we
+ignore `input.config`. The plugin fetches the current bitcoin price from `/v1/pubticker/BTCUSD`
+through the http client declared in the manifest as `gemini_api` (reached via
+`input.imports.gemini_api`) and returns a JSON object with the `usd` property, as we defined in our
+`btc_price` schema.
 
 With that, we can go ahead and load our plugin into the app:
 

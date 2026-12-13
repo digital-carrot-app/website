@@ -51,11 +51,13 @@ https://www.digitalcarrot.app/internal/oauth-callback/
 This capability is used to authenticate the `http_client` object.
 
 ```javascript
-function my_plugin_function(config, params){
-  // pass the oauth schema field to the my_oauth_client.auth method to
+function my_plugin_function(input) {
+  // pass the oauth schema field to the oauth import's auth method to
   // generate credentials for an http client.
-  my_http_client.setOauth(my_oauth_client.auth(config.login));
+  input.imports.my_http_client.setOauth(
+    input.imports.my_oauth_client.auth(input.config.plugin.login),
+  );
 
-  my_http_client.get("/some/authenticated/api")
+  input.imports.my_http_client.get("/some/authenticated/api")
 }
 ```

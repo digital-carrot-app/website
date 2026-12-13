@@ -54,11 +54,13 @@ imports:
 ## Example
 
 ```javascript
-var response = my_http_client.get("/some/api");
-console.log(response.statusCode);
-console.log(response.body.json);
-console.log(response.body.string);
+function my_plugin_function(input) {
+  var response = input.imports.my_http_client.get("/some/api");
+  console.log(response.statusCode);
+  console.log(response.body.json);
+  console.log(response.body.string);
 
-var withCreds = my_http_client.withOptions({headers: {"Authorization": "Token 1234"}});
-withCreds.post("/some/api", {json:{hello: "world"}});
+  var withCreds = input.imports.my_http_client.withOptions({headers: {"Authorization": "Token 1234"}});
+  withCreds.post("/some/api", {json:{hello: "world"}});
+}
 ```

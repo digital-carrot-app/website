@@ -17,7 +17,8 @@ Widgets are defined by a JSON like data structure. This definition contains the 
   defined as a JSON object with some dynamic elements.
 - Context type. This is the context in which the widget is expected to run.
 - A bound javascript function: This is a JS function that the widget can call to perform state updates
-  or other actions such as fetch resources from the internet.
+  or other actions such as fetch resources from the internet. It is called like any other public
+  API: it receives the input object, with the API call's arguments in `input.args`.
 - Initial state. An expr expression that generates the initial state of a widget
 - Properties. A schema that defines values that should be passed into the widget
 

@@ -37,8 +37,7 @@ minimum_app_version: v1.2.0
 # no network access, no way to communicate to the ouside world. Nothing. Plugins
 # must request permissions to do absolutely anything.
 imports:
-  # my_http_client will the symbol that we use to reference this import in the
-  # plugin.js file.
+  # my_http_client is the key this import gets under input.imports in plugin.js.
   my_http_client:
     # httpClient corresponds to the http client capability.
     http_client:
@@ -105,30 +104,78 @@ schemas:
 
 ## plugin.js
 
-The javascript for this example plugin would look something like this:
+Every function that the app calls receives a single `input` object:
+
+```javascript
+{
+  context: {
+    platform: "darwin",  // the platform running the plugin
+  },
+  config: {
+    plugin: {},   // the plugin config (plugin_config_schema)
+    local: {},    // this data source's config (the export's params_schema)
+  },
+  imports: {
+    my_http_client: {},  // one entry per manifest import
+  },
+  args: {},       // extra arguments, e.g. blocks for enforcement
+}
+```
+
+The javascript for this example plugin looks like this:
 
 ```javascript
 // The function name (example_function) must match the key that we defined in
 // data_plugin.exports.
-// 
-// The config object corresponds to the schema we defined in my_config_schema.
-// 
-// The params object corresponds to the schema we defined in example_params.
-// 
-// This function MUST output an object that is valid according to it's output_schema,
-// in this case, that would be the "example_out" schema.
-function example_function(config, params) {
-  // We can use our http_client object defined in imports to make REST calls to
-  // example.com. Note that the plugin can ONLY make API calls to the url provided
-  // to the manifest.
-  // 
-  // my_http_client.get("/")
+//
+// input.config.plugin corresponds to my_config_schema.
+//
+// input.config.local corresponds to example_params.
+//
+// input.imports.my_http_client is the http client declared in the manifest.
+//
+// This function MUST output an object that is valid according to its
+// output_schema, in this case the "example_out" schema.
+function example_function(input) {
+  // We can use the http client declared in imports to make REST calls to
+  // example.com. Note that the plugin can ONLY make API calls to the url
+  // provided in the manifest.
+  //
+  // input.imports.my_http_client.get("/")
 
   return {
-    multiplied: config.plugin_number * params.function_number
+    multiplied:
+      input.config.plugin.plugin_number * input.config.local.function_number,
   };
 }
 ```
+
+`context`, `config.plugin`, `config.local`, `imports` and `args` are always objects. Capabilities
+are not globals: reach them only through `input.imports.<key>`. `console` is the only global; the
+platform is on `input.context.platform`. See [capabilities](capabilties/) for what each import
+provides.
+
+| Function kind | `config.plugin` | `config.local` | `args` |
+|---|---|---|---|
+| Data export (`data_plugin.exports`) | plugin config | the data source params | `{}` |
+| Public API (`public_apis`) | plugin config | the data source params, if called for one | the call's arguments |
+| `enforce` (enforcement plugin) | plugin config | `{}` | `{ blocks: [...] }` |
+| Custom save function | plugin config | `{}` | `{ data: ... }` |
+
+### Type hints
+
+`dc-dev generate-hints` reads `manifest.yaml` and its JSON schemas and writes a `hints.d.ts` next to
+`plugin.js`, with types for every function, its inputs and its output. Reference it and annotate
+each entry point:
+
+```javascript
+/// <reference path="./hints.d.ts" />
+
+/** @type {ExampleFunctions["example_function"]} */
+function example_function(input) { /* ... */ }
+```
+
+See [Type hints](write_a_plugin/type_hints/) for details.
 
 ## Schemas
 
