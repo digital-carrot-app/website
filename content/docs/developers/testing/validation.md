@@ -33,8 +33,9 @@ warnings with `--strict`).
 - Unknown fields are errors.
 - `expression`, `instanceNameTemplate`, `checkEditCommitted` and `uiConfig` widget expressions parse.
 - `paramSchema` compiles.
-- Every `requiredData` option points at an export that exists in this repository, a built-in, or the
-  embedded main repository.
+- Each `requiredData` entry has exactly one of `plugin` or `customVariable`. A `plugin` entry points
+  at an export that exists in this repository, a built-in, or the embedded main repository.
+- `isOptional`, `expectedOutputSchema` and `allowMultipleSelect` belong under `customVariable`.
 - `excludePlatforms` values are valid platforms.
 - `quickstartMigration` points at an existing quickstart when the plugin still declares any.
   Quickstarts are deprecated, so a plugin with none only produces a warning if one is missing.
