@@ -47,6 +47,21 @@ const goal = t.createFunction("oura.steps", { params: { steps: 5000 }, name: und
 definition. The instance type (goal, rule, passes, skip-day) comes from the definition. Leave `name`
 out to let `instanceNameTemplate` generate it.
 
+To test an option-specific branch, pass the function group and option the instance came from:
+
+```js
+const goal = t.createFunction("oura.steps", {
+  params: { steps: 5000 },
+  createdFrom: { group: "steps", option: "oura" },
+});
+t.equal(goal.state().createdFrom.groupId, "local.test/myrepo:steps");
+t.equal(goal.state().createdFrom.optionId, "oura");
+```
+
+`group` is a short or full group ID. `option` may be omitted for memberships that declare no
+options. An invalid group or option fails the test with the serializer's `created_from` validation
+error.
+
 ### Data sources
 
 Required data sources are created automatically from the definition's `requiredData`:

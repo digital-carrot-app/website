@@ -40,10 +40,33 @@ warnings with `--strict`).
 - `quickstartMigration` points at an existing quickstart when the plugin still declares any.
   Quickstarts are deprecated, so a plugin with none only produces a warning if one is missing.
 
+## Function groups
+
+Group files (`functions/groups/<id>.yaml`, listed under `function_groups` in `plugin-index.json`)
+must parse with no unknown fields, declare a `name` and a `type` (`FunctionType` enum:
+`FUNCTION_TYPE_GOAL`, `FUNCTION_TYPE_RULE`, `FUNCTION_TYPE_SKIP_DAY` or
+`FUNCTION_TYPE_GOAL_PASS`).
+
+Each definition's `groups` map is checked against the group files:
+
+- **Errors**
+  - a repo-qualified group key (keys must be bare IDs; membership is closed to the same repo);
+  - a membership naming a group that doesn't exist in the repository;
+  - a member whose function type differs from the group's declared type;
+  - duplicate option IDs within one definition's membership;
+  - an option with an empty ID;
+  - a group with no members;
+  - malformed group YAML (unknown fields, etc.);
+  - an index path pointing at a missing group file.
+- **Warnings**
+  - duplicate option IDs across different members of the same group;
+  - duplicate option names across different members of the same group;
+  - members of the same group whose `paramSchema`s differ.
+
 ## Index and tests
 
 - Every `plugin-index.json` entry exists (`<path>/manifest.yaml` and `plugin.js`, or `<path>.yaml`
-  for functions).
+  for functions and function groups).
 - Unindexed plugins produce a warning.
 - `compatibility` entries in a checkout that isn't a git repository produce a warning, because
   compatibility versions need git.

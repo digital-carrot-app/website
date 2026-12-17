@@ -15,8 +15,9 @@ Run the CLI with `go run ../digital-carrot/cmd/dc-dev` from a plugin repository,
 
 ## `init-repo`
 
-Creates `plugin-index.json`, `jsconfig.json` (the editor project that includes every `.js` and
-`.d.ts`), and a `tests/` directory with a README and `tests/dc-dev.d.ts`.
+Creates `plugin-index.json` (with `plugins`, `functions` and `function_groups` sections),
+`jsconfig.json` (the editor project that includes every `.js` and `.d.ts`), and a `tests/` directory
+with a README and `tests/dc-dev.d.ts`.
 
 ## `init-plugin <id>`
 
@@ -43,6 +44,19 @@ Exit codes:
 | `2` | Unknown plugin ID, or the repository could not be loaded. |
 
 See [Type hints](../write_a_plugin/type_hints/).
+
+## `groups`
+
+Prints every function group in the repository with its options in resolved order and the
+definitions and plugins behind them:
+
+```text
+github.com/digital-carrot-app/plugins:tasks: Finish Tasks [goal]
+  todoist | Todoist → github.com/digital-carrot-app/plugins:todoist.complete_all (github.com/digital-carrot-app/plugins:todoist)
+```
+
+Deprecated members are marked `(deprecated, hidden)`. Uses `--repo` and `--repo-id` like the other
+commands.
 
 ## `validate`
 
